@@ -11,6 +11,7 @@ import ProgramCreation from "@/pages/ProgramCreation";
 import Dashboard from "@/pages/Dashboard";
 import Rooms from "@/pages/Rooms";
 import RoomPage from "@/pages/RoomPage";
+import NetTracking from "@/pages/NetTracking";
 
 // Use REACT_APP_BACKEND_URL from environment for API calls
 // Falls back to relative path if not set (for local development)
