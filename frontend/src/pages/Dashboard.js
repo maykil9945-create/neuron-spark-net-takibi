@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import axios from "axios";
 import { API } from "@/App";
-import { Plus, Trash2, Edit, Users, Home, LogOut } from "lucide-react";
+import { Plus, Trash2, Edit, Users, Home, LogOut, BarChart3 } from "lucide-react";
 import { getStoredPrograms, savePrograms, isOnboardingCompleted } from "@/lib/storage";
 import { useAuth } from "@/contexts/AuthContext";
 
