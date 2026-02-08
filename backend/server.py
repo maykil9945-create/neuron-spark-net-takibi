@@ -385,6 +385,48 @@ async def get_messages(room_id: str):
     
     return messages
 
+# ============ EXAM RESULT ENDPOINTS (Net Takibi) ============
+
+@api_router.post("/exams", response_model=ExamResult)
+async def create_exam_result(input: ExamResultCreate, firebase_uid: str = Header(..., alias="X-Firebase-UID")):
+    """Create a new exam result (net) for the authenticated user"""
+    if not input.exam_type or input.exam_type not in ["TYT", "AYT"]:
+        return {"error": "Geçersiz sınav türü (TYT/AYT olmalı)"}
+    
+    if not input.date:
+        return {"error": "Tarih boş olamaz"}
+    
+    if input.net_score is None or input.net_score < 0:
+        return {"error": "Net skoru geçersiz"}
+    
+    exam_obj = ExamResult(
+        firebase_uid=firebase_uid,
+        exam_type=input.exam_type,
+        date=input.date,
+        net_score=input.net_score,
+        exam_name=input.exam_name
+    )
+    
+    doc = exam_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.exam_results.insert_one(doc)
+    return exam_obj
+
+@api_router.get("/exams", response_model=List[ExamResult])
+async def get_exam_results(firebase_uid: str = Header(..., alias="X-Firebase-UID")):
+    """Get all exam results for the authenticated user"""
+    results = await db.exam_results.find(
+        {"firebase_uid": firebase_uid}, 
+        {"_id": 0}
+    ).sort("date", -1).to_list(1000)
+    
+    for result in results:
+        if isinstance(result.get('created_at'), str):
+            result['created_at'] = datetime.fromisoformat(result['created_at'])
+    
+    return results
+
 
 # ============ HELPER FUNCTIONS ============
 
