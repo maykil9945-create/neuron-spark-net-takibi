@@ -260,6 +260,10 @@ export default function Dashboard() {
             <Button variant="outline" onClick={() => navigate("/")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-home">
               <Home className="h-4 w-4" />
             </Button>
+            <Button variant="outline" onClick={() => navigate("/net-tracking")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-net-tracking">
+              <BarChart3 className="mr-2 h-4 w-4" />
+              Net Takibi
+            </Button>
             <Button variant="outline" onClick={() => navigate("/rooms")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-rooms">
               <Users className="mr-2 h-4 w-4" />
               Odalara Git
