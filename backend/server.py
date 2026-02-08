@@ -166,6 +166,24 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# Exam Result Models (Net Takibi)
+class ExamResult(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    firebase_uid: str
+    exam_type: str  # "TYT" / "AYT"
+    date: str  # YYYY-MM-DD format
+    net_score: float
+    exam_name: Optional[str] = None  # Deneme adı (opsiyonel)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class ExamResultCreate(BaseModel):
+    exam_type: str
+    date: str
+    net_score: float
+    exam_name: Optional[str] = None
+
 # ============ API ROUTES ============
 
 # Health Check
