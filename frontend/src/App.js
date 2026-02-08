@@ -63,6 +63,14 @@ function App() {
                 </ProtectedRoute>
               } 
             />
+            <Route 
+              path="/net-tracking" 
+              element={
+                <ProtectedRoute>
+                  <NetTracking />
+                </ProtectedRoute>
+              } 
+            />
             
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
